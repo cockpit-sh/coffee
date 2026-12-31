@@ -2,6 +2,8 @@
 
 <img src="web/logo.svg" width="72" alt="Cockpit logo">
 
+Cockpit brand assets: `logo.svg` (vector) and `logo.png` (512×512, for GitHub org avatars).
+
 **Your terminal start page.** Weather, your local git commit streak, and top Hacker News stories — in one clean terminal UI.
 
 > Coffee is a small, free tool by [Cockpit](https://cockpitdev.surge.sh).
