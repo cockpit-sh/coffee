@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="/logo.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Install Coffee — Coffee by Cockpit</title>
+  <meta name="description" content="Install Coffee by Cockpit on macOS, Linux, or Windows with npm, a shell script, sudo, PowerShell, or a direct download.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    .brand-logo{width:28px;height:28px;border-radius:7px;flex-shrink:0;align-self:center;margin-right:4px}
+    .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px;align-items:start;margin-top:36px}
+    .plist{list-style:none;padding:0;margin:24px 0 0}
+    .plist li{padding:13px 0;border-bottom:1px solid var(--border);font-size:15px;color:var(--ink-muted);display:flex;gap:14px}
+    .plist li:last-child{border-bottom:none}
+    .chk{color:#5E8265;font-weight:700}
+    .pname{font-weight:600;color:var(--ink);min-width:120px;flex-shrink:0}
+    .note{font-size:13px;color:var(--ink-faint);line-height:1.75;margin-top:18px}
+    .how{border-top:1px solid var(--border);margin-top:48px;padding-top:36px}
+    .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:24px}
+    .num{font-family:var(--serif);font-size:28px;color:#D9CFC1;font-weight:700;line-height:1;margin-bottom:10px}
+    .steps p{font-size:14px;color:var(--ink-muted);line-height:1.75}
+    @media(max-width:860px){.grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr;gap:20px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="/"><img class="brand-logo" src="/logo.svg" alt="Cockpit" width="28" height="28"><span class="brand-mark">cock<span>pit</span></span><span class="brand-sub">tools</span></a>
+      <div class="nav-links"><a href="/coffee">Coffee</a><a href="/widget">Widget</a><a href="/install">Install</a><a class="nav-cta" href="/install">Get Coffee</a></div>
+    </nav>
+
+    <section class="section">
+      <span class="section-tag">Coffee &middot; Install</span>
+      <h1>Up and running in under a minute.</h1>
+      <p class="lead">Coffee is a single Node.js script with zero dependencies. Pick your install method, then type <code style="font-family:var(--mono);background:#EFE7DB;padding:2px 6px;border-radius:4px;font-size:.9em">coffee</code>.</p>
+
+      <div class="grid">
+        <div>
+          <h2 style="font-size:28px;">Works where you work.</h2>
+          <ul class="plist">
+            <li><span class="chk">&#10003;</span><span class="pname">macOS</span><span>zsh, bash &mdash; native feel</span></li>
+            <li><span class="chk">&#10003;</span><span class="pname">Linux</span><span>any distro with Node 18+</span></li>
+            <li><span class="chk">&#10003;</span><span class="pname">Windows</span><span>PowerShell, cmd, Windows Terminal</span></li>
+          </ul>
+          <p class="note">Requires <strong style="color:var(--ink-muted)">Node.js 18+</strong>. That's the only dependency. Git is optional, for your commit streak.</p>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size:18px;margin-bottom:6px;">Pick your install</h3>
+          <p style="font-size:14px;color:var(--ink-muted);margin-bottom:22px;">Copy, paste, sip.</p>
+
+          <div class="cmd-group">
+            <div class="cmd-label">npm <span>macOS, Linux, Windows</span></div>
+            <div class="cmd"><span class="prompt">$ </span>npm install -g @cockpit-dev/coffee</div>
+          </div>
+          <div class="cmd-group">
+            <div class="cmd-label">Shell script <span>macOS &amp; Linux</span></div>
+            <div class="cmd"><span class="prompt">$ </span>curl -fsSL https://cockpitdev.surge.sh/install.sh | bash</div>
+          </div>
+          <div class="cmd-group">
+            <div class="cmd-label">With sudo <span>system-wide</span></div>
+            <div class="cmd"><span class="prompt">$ </span>curl -fsSL https://cockpitdev.surge.sh/install.sh | sudo bash</div>
+          </div>
+          <div class="cmd-group">
+            <div class="cmd-label">PowerShell <span>Windows</span></div>
+            <div class="cmd"><span class="prompt">PS&gt; </span>irm https://cockpitdev.surge.sh/install.ps1 | iex</div>
+          </div>
+          <div class="cmd-group">
+            <div class="cmd-label">Manual <span>single file</span></div>
+            <div class="cmd"><span class="prompt">$ </span><a href="/coffee.js" download>cockpitdev.surge.sh/coffee.js</a> <span class="prompt">→ put on PATH</span></div>
+          </div>
+          <p class="note" style="margin-top:18px;">Then run <code style="font-family:var(--mono)">coffee --help</code> for options, or <code style="font-family:var(--mono)">coffee --setup</code> to see your config path.</p>
+        </div>
+      </div>
+
+      <div class="how">
+        <span class="section-tag">Make it your start page</span>
+        <h2>Show Coffee on every new tab.</h2>
+        <div class="steps">
+          <div><div class="num">1.</div><h3>Install it</h3><p>One command for your platform. No account, no config file needed to start.</p></div>
+          <div><div class="num">2.</div><h3>Add to your profile</h3><p>Add <code style="font-family:var(--mono);background:#EFE7DB;padding:2px 5px;border-radius:4px">coffee</code> to <code style="font-family:var(--mono);background:#EFE7DB;padding:2px 5px;border-radius:4px">~/.zshrc</code>, <code style="font-family:var(--mono);background:#EFE7DB;padding:2px 5px;border-radius:4px">~/.bashrc</code>, or PowerShell <code style="font-family:var(--mono);background:#EFE7DB;padding:2px 5px;border-radius:4px">$PROFILE</code>.</p></div>
+          <div><div class="num">3.</div><h3>Tweak the recipe</h3><p><code style="font-family:var(--mono);background:#EFE7DB;padding:2px 5px;border-radius:4px">coffee --location "Lisbon, PT"</code> and <code style="font-family:var(--mono);background:#EFE7DB;padding:2px 5px;border-radius:4px">--units imperial</code> save to <code style="font-family:var(--mono);background:#EFE7DB;padding:2px 5px;border-radius:4px">~/.config/cockpit/coffee.json</code>.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-left"><div class="foot-brand"><img src="/logo.svg" alt="" width="22" height="22" style="border-radius:5px;vertical-align:-4px;margin-right:6px">cock<span>pit</span></div><p>Small, thoughtful tools for people who live in the terminal.</p></div>
+      <div class="footer-links"><a href="/">Cockpit</a><a href="/coffee">Coffee</a><a href="/widget">Widget</a><a href="/coffee.js">Download CLI</a><a href="https://github.com/cockpit-sh">GitHub</a></div>
+    </footer>
+  </div>
+</body>
+</html>

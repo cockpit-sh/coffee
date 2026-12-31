@@ -1,0 +1,21 @@
+{
+  "name": "@cockpit-dev/coffee",
+  "version": "1.0.1",
+  "description": "Coffee by Cockpit - a personal terminal start page with weather, git streak, and Hacker News.",
+  "bin": {
+    "coffee": "bin/coffee.js"
+  },
+  "files": [
+    "bin/",
+    "scripts/",
+    "web/",
+    "README.md",
+    "LICENSE",
+    "logo.svg"
+  ],
+  "keywords": ["cli", "dashboard", "terminal", "weather", "hackernews", "git", "cockpit", "coffee"],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}

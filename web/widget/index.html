@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="/logo.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coffee Widget — Coffee by Cockpit</title>
+  <meta name="description" content="The Coffee widget by Cockpit: a tiny, drop-in snippet to display live weather and Hacker News anywhere.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    .brand-logo{width:28px;height:28px;border-radius:7px;flex-shrink:0;align-self:center;margin-right:4px}
+    .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:36px}
+    .p-actions{display:flex;gap:14px;flex-wrap:wrap}
+    .note{font-size:13px;color:var(--ink-faint);line-height:1.75;margin-top:14px}
+    .row{margin-bottom:20px}
+    .row:last-child{margin-bottom:0}
+    .field{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px;font-size:13px;color:var(--ink-muted)}
+    .field label{font-weight:600;min-width:92px}
+    .field select,.field input{font-family:var(--mono);font-size:13px;padding:7px 10px;border:1px solid var(--border);border-radius:6px;background:#fff;color:var(--ink)}
+    .live{border:1px solid var(--border);border-radius:10px;padding:8px;background:var(--bg)}
+    .live-note{font-size:12px;color:var(--ink-faint);margin-top:10px}
+    @media(max-width:860px){.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="/"><img class="brand-logo" src="/logo.svg" alt="Cockpit" width="28" height="28"><span class="brand-mark">cock<span>pit</span></span><span class="brand-sub">tools</span></a>
+      <div class="nav-links"><a href="/coffee">Coffee</a><a href="/widget">Widget</a><a href="/install">Install</a><a class="nav-cta" href="/install">Get Coffee</a></div>
+    </nav>
+
+    <section class="section">
+      <span class="section-tag">Coffee &middot; Widget</span>
+      <h1>A little Coffee, anywhere you want it.</h1>
+      <p class="lead">The Coffee widget is a small, drop-in snippet that puts live weather and top Hacker News stories on any page &mdash; with custom code you can style and configure yourself.</p>
+      <div class="p-actions"><a class="btn btn-primary" href="/install">Install the CLI</a><a class="btn btn-secondary" href="/coffee">About Coffee</a></div>
+
+      <div class="grid">
+        <div>
+          <div class="card row">
+            <h3>Live preview</h3>
+            <p style="font-size:14px;color:var(--ink-muted);margin-bottom:16px;">Change the options below to regenerate your snippet.</p>
+            <div class="field"><label for="w-loc">Location</label><input id="w-loc" type="text" placeholder="auto-detect" value="Lisbon, PT"><span style="font-size:12px;color:var(--ink-faint);">blank = auto-detect</span></div>
+            <div class="field"><label for="w-units">Units</label><select id="w-units"><option value="metric">metric (°C)</option><option value="imperial">imperial (°F)</option></select></div>
+            <div class="field"><label for="w-hn">HN stories</label><select id="w-hn"><option>3</option><option selected>5</option><option>7</option><option>10</option></select></div>
+            <div class="live"><div id="coffee-widget" data-location="Lisbon, PT" data-units="metric" data-hn="5"></div></div>
+            <p class="live-note">Live data fetched directly in your browser. No API key needed.</p>
+          </div>
+          <p class="note">Want your <strong>git commit streak</strong> too? That's a CLI-only feature so your commit history stays on your machine. <a href="/install">Install Coffee CLI &rarr;</a></p>
+        </div>
+
+        <div>
+          <div class="card row">
+            <h3>Embed on any page</h3>
+            <p style="font-size:14px;color:var(--ink-muted);margin-bottom:16px;">Drop this wherever you want the widget to appear.</p>
+            <div class="code-block" id="snippet">&lt;!-- Coffee widget by Cockpit --&gt;
+&lt;div id="coffee-widget"
+     data-location="Lisbon, PT"
+     data-units="metric"
+     data-hn="5"&gt;&lt;/div&gt;
+&lt;script src="https://cockpitdev.surge.sh/widget.js"
+        defer&gt;&lt;/script&gt;</div>
+          </div>
+
+          <div class="card">
+            <h3>One-line widget in your terminal</h3>
+            <p style="font-size:14px;color:var(--ink-muted);margin-bottom:16px;">For tmux status bars, statusline scripts, or shell prompts:</p>
+            <div class="cmd"><span class="prompt">$ </span>coffee --widget</div>
+            <p class="note">Or get structured data with <code style="font-family:var(--mono)">coffee --json</code> and pipe it into your own tools.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-left"><div class="foot-brand"><img src="/logo.svg" alt="" width="22" height="22" style="border-radius:5px;vertical-align:-4px;margin-right:6px">cock<span>pit</span></div><p>Small, thoughtful tools for people who live in the terminal.</p></div>
+      <div class="footer-links"><a href="/">Cockpit</a><a href="/coffee">Coffee</a><a href="/install">Install</a><a href="/coffee.js">Download CLI</a><a href="https://github.com/cockpit-sh">GitHub</a></div>
+    </footer>
+  </div>
+  <script src="/widget.js" defer></script>
+  <script>
+    (function(){
+      function esc(s){return String(s).replace(/[&<>"']/g,function(m){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m]})}
+      var loc=document.getElementById('w-loc'),units=document.getElementById('w-units'),hn=document.getElementById('w-hn'),snip=document.getElementById('snippet'),root=document.getElementById('coffee-widget');
+      function update(){
+        root.setAttribute('data-location',loc.value.trim());
+        root.setAttribute('data-units',units.value);
+        root.setAttribute('data-hn',hn.value);
+        var s='&lt;!-- Coffee widget by Cockpit --&gt;\n'
+          +'&lt;div id="coffee-widget"\n'
+          +'     data-location="'+esc(loc.value.trim())+'"\n'
+          +'     data-units="'+esc(units.value)+'"\n'
+          +'     data-hn="'+esc(hn.value)+'"&gt;&lt;/div&gt;\n'
+          +'&lt;script src="https://cockpitdev.surge.sh/widget.js"\n'
+          +'        defer&gt;&lt;/script&gt;';
+        snip.innerHTML=s;
+        if (window.CoffeeWidget && window.CoffeeWidget.refresh) window.CoffeeWidget.refresh();
+      }
+      loc.addEventListener('input',update);units.addEventListener('change',update);hn.addEventListener('change',update);
+    })();
+  </script>
+</body>
+</html>
