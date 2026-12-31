@@ -48,7 +48,29 @@ coffee --no-weather
 coffee --no-git
 coffee --no-hn
 coffee --setup         # show config path & current settings
+coffee upgrade         # upgrade to the latest GitHub release
+coffee upgrade --check # check for a newer version
 coffee --help
+```
+
+## Upgrading
+
+Every release lives on [GitHub Releases](https://github.com/cockpit-sh/coffee/releases) with checksums. `coffee upgrade` detects how you installed it and uses the right native command:
+
+| Install method | Upgrade command |
+| --- | --- |
+| npm | `npm install -g @cockpit-dev/coffee@latest` |
+| Shell / PowerShell installer | `coffee upgrade` (or re-run installer with `--upgrade` / `-Upgrade`) |
+| apt | `sudo apt upgrade cockpit-coffee` |
+| Homebrew | `brew upgrade cockpit-sh/tap/coffee` |
+| winget | `winget upgrade --id Cockpit.Coffee --exact` |
+| Manual single file | `coffee upgrade` (downloads + verifies SHA256 from GitHub Releases) |
+
+To set up the Cockpit apt repo on Debian/Ubuntu:
+
+```bash
+echo "deb [trusted=yes] https://cockpitdev.surge.sh/apt stable main" | sudo tee /etc/apt/sources.list.d/cockpit.list
+sudo apt update && sudo apt install cockpit-coffee cockpit-ctc
 ```
 
 ## Make it your start page

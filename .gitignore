@@ -1,4 +1,4 @@
-﻿# Dependencies
+# Dependencies
 node_modules/
 npm-debug.log*
 *.log
@@ -19,3 +19,5 @@ Thumbs.db
 dist/
 tmp/
 *.tgz
+
+

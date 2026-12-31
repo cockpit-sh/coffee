@@ -1,0 +1,22 @@
+PackageIdentifier: Cockpit.CTC
+PackageVersion: 1.0.0
+DefaultLocale: en-US
+ManifestType: singleton
+ManifestVersion: 1.9.0
+Name: Cockpit Terminal Companion
+Publisher: Cockpit
+License: MIT
+ShortDescription: Local-first AI helper for your terminal
+Description: Cockpit Terminal Companion (CTC) explains commands, suggests what to do next from local git status, and helps turn goals into terminal steps. On first install it asks whether to use Ollama, WebLLM, or your own API key.
+Moniker: ctc
+Commands:
+  - ctc
+Homepage: https://cockpitdev.surge.sh/ctc
+Documentation: https://github.com/cockpit-sh/ctc#readme
+ReleaseNotesUrl: https://github.com/cockpit-sh/ctc/releases/tag/v1.0.0
+Installers:
+  - Architecture: x64
+    InstallerType: zip
+    InstallerUrl: https://github.com/cockpit-sh/ctc/releases/download/v1.0.0/ctc-win.zip
+    InstallerSha256: C4D728552D56D17FB79A5E59373F67FAB0714897CA4BA62D52A7AA6BE4193210
+    Scope: user

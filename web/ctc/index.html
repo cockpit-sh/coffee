@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="/logo.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cockpit Terminal Companion (CTC) — AI helper for your terminal</title>
+  <meta name="description" content="Cockpit Terminal Companion (CTC) is a small, local-first AI helper for your terminal. Choose Ollama, WebLLM, or your own API key on first install.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    .brand-logo{width:28px;height:28px;border-radius:7px;flex-shrink:0;align-self:center;margin-right:4px}
+    .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:center;margin-top:44px}
+    .providers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:34px}
+    .prov{border:1px solid var(--border);background:#FFFDFB;border-radius:12px;padding:22px}
+    .prov .pnum{font-family:var(--mono);font-size:12px;color:var(--accent);font-weight:600}
+    .prov h3{font-size:17px;margin:10px 0 8px}
+    .prov p{font-size:13.5px;color:var(--ink-muted);line-height:1.7}
+    .prov .tag{display:inline-block;margin-top:12px;font-size:11px;font-family:var(--mono);background:#EFE7DB;padding:3px 8px;border-radius:99px;color:var(--ink-muted)}
+    .usage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;margin-top:44px}
+    .usage .card h3{font-size:18px;margin-bottom:14px}
+    .row{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--border);font-size:13.5px;color:var(--ink-muted)}
+    .row:last-child{border:none}
+    .row code{font-family:var(--mono);color:var(--ink);font-size:12.5px;min-width:180px}
+    .safe{margin-top:36px;border-left:3px solid #6B8F71;background:#F4F7F2;padding:18px 22px;border-radius:0 10px 10px 0;font-size:14px;color:var(--ink-muted);line-height:1.75}
+    @media(max-width:860px){.hero-grid,.providers,.usage{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="/"><img class="brand-logo" src="/logo.svg" alt="Cockpit" width="28" height="28"><span class="brand-mark">cock<span>pit</span></span><span class="brand-sub">tools</span></a>
+      <div class="nav-links"><a href="/coffee">Coffee</a><a href="/ctc">CTC</a><a href="/widget">Widget</a><a href="/install">Install</a><a class="nav-cta" href="#install">Get CTC</a></div>
+    </nav>
+
+    <section class="section">
+      <span class="section-tag">Cockpit &middot; Product 02</span>
+      <h1>Your terminal, <span style="color:var(--accent)">with a second brain.</span></h1>
+      <p class="lead">Cockpit Terminal Companion (CTC) is a small AI helper that lives in your shell. It explains commands before you run them, suggests what to do next from your local git status, and turns a goal into concrete steps.</p>
+
+      <div class="hero-grid">
+        <div>
+          <div class="cmd-group">
+            <div class="cmd-label">npm <span>macOS, Linux, Windows</span></div>
+            <div class="cmd"><span class="prompt">$ </span>npm install -g @cockpit-dev/ctc</div>
+          </div>
+          <div class="cmd-group">
+            <div class="cmd-label">Shell script <span>macOS &amp; Linux</span></div>
+            <div class="cmd"><span class="prompt">$ </span>curl -fsSL https://cockpitdev.surge.sh/ctc-install.sh | bash</div>
+          </div>
+          <div class="cmd-group">
+            <div class="cmd-label">PowerShell <span>Windows</span></div>
+            <div class="cmd"><span class="prompt">PS&gt; </span>irm https://cockpitdev.surge.sh/ctc-install.ps1 | iex</div>
+          </div>
+          <div style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap">
+            <a class="btn btn-primary" href="#install">Install CTC</a>
+            <a class="btn btn-secondary" href="https://github.com/cockpit-sh/ctc">GitHub &amp; releases &rarr;</a>
+          </div>
+        </div>
+        <div class="terminal">
+          <div class="terminal-bar"><span class="t-dot r"></span><span class="t-dot y"></span><span class="t-dot g"></span><span class="terminal-title">~/projects &mdash; ctc</span></div>
+          <div class="terminal-body"><span class="t-prompt">$</span> <span class="t-cmd">ctc next</span>
+
+  <span class="t-accent">☕ ctc</span> <span class="t-dim">· Ollama (llama3.2) · git repo: coffee on main</span>
+
+  <span class="t-cyan">WHAT TO DO NEXT</span>
+  <span class="t-white">1.</span> You have 2 uncommitted files. Stage and commit them:
+      <span class="t-green">git add . &amp;&amp; git commit -m "..."</span>
+  <span class="t-white">2.</span> Tag the release so upgrades see it:
+      <span class="t-green">git tag v1.0.2 &amp;&amp; git push --tags</span>
+
+  <span class="t-dim">CTC suggests commands — it never runs them.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <section class="section">
+      <div class="section-header">
+        <span class="section-tag">First install</span>
+        <h2>Pick where your AI brain runs.</h2>
+        <p>On first launch, CTC asks once which provider you want. No account with Cockpit, no cloud requirement, no lock-in. Change it anytime with <code style="font-family:var(--mono);font-size:.9em">ctc setup</code>.</p>
+      </div>
+      <div class="providers">
+        <div class="prov"><div class="pnum">01 / OLLAMA</div><h3>On your machine</h3><p>Run open models locally with Ollama. Free, private, works offline once the model is pulled.</p><span class="tag">free · private · local</span></div>
+        <div class="prov"><div class="pnum">02 / WEBLLM</div><h3>In your browser</h3><p>WebGPU runs the model in a browser tab through a local bridge started by CTC. No install beyond Chrome/Edge.</p><span class="tag">free · private · WebGPU</span></div>
+        <div class="prov"><div class="pnum">03 / YOUR KEY</div><h3>Any API you like</h3><p>Bring an OpenAI-compatible key — OpenAI, OpenRouter, Groq, or your own server. Saved locally with 0600 permissions.</p><span class="tag">BYOK · OpenAI-compatible</span></div>
+      </div>
+      <div class="safe"><strong style="color:var(--ink)">Private by design.</strong> CTC only shares your OS, shell, working directory, and <code style="font-family:var(--mono)">git status --short</code> for context. File contents and shell history are never sent, and CTC never executes a command on its own.</div>
+    </section>
+
+    <div class="divider"></div>
+
+    <section class="section" id="install">
+      <div class="section-header">
+        <span class="section-tag">Daily use</span>
+        <h2>A few commands, all the way.</h2>
+        <p>Zero dependencies beyond Node 18+. Install with npm, shell, PowerShell, apt, Homebrew, or winget.</p>
+      </div>
+      <div class="usage">
+        <div class="card">
+          <h3>Talk to your terminal</h3>
+          <div class="row"><code>ctc</code><span>Interactive chat + first-run provider setup</span></div>
+          <div class="row"><code>ctc "question"</code><span>One-shot answer in your shell</span></div>
+          <div class="row"><code>ctc explain "&lt;cmd&gt;"</code><span>Step-by-step explanation + risks</span></div>
+          <div class="row"><code>ctc suggest "&lt;goal&gt;"</code><span>Exact commands for a goal</span></div>
+          <div class="row"><code>ctc plan "&lt;goal&gt;"</code><span>Break a goal into terminal steps</span></div>
+          <div class="row"><code>ctc next</code><span>Read local git status, suggest next steps</span></div>
+        </div>
+        <div class="card">
+          <h3>Manage &amp; upgrade</h3>
+          <div class="row"><code>ctc setup</code><span>Re-run the provider wizard</span></div>
+          <div class="row"><code>ctc provider ollama</code><span>Switch to ollama / webllm / key</span></div>
+          <div class="row"><code>ctc status</code><span>Show provider, model, connectivity</span></div>
+          <div class="row"><code>ctc upgrade</code><span>Native upgrade from GitHub Releases</span></div>
+          <div class="row"><code>ctc upgrade --check</code><span>Check for a newer version only</span></div>
+          <div class="row"><code>sudo apt upgrade cockpit-ctc</code><span>When installed from the apt repo</span></div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-left"><div class="foot-brand"><img src="/logo.svg" alt="" width="22" height="22" style="border-radius:5px;vertical-align:-4px;margin-right:6px">cock<span>pit</span></div><p>Small, thoughtful tools for people who live in the terminal.</p></div>
+      <div class="footer-links"><a href="/coffee">Coffee</a><a href="/ctc">CTC</a><a href="/widget">Widget</a><a href="/install">Install</a><a href="https://github.com/cockpit-sh/ctc">GitHub</a><a href="https://github.com/cockpit-sh">Org</a></div>
+    </footer>
+  </div>
+</body>
+</html>

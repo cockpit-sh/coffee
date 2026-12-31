@@ -1,0 +1,20 @@
+{
+  "name": "@cockpit-dev/ctc",
+  "version": "1.0.0",
+  "description": "Cockpit Terminal Companion (CTC) - a local-first AI helper for your terminal.",
+  "bin": {
+    "ctc": "bin/ctc.js"
+  },
+  "files": [
+    "bin/",
+    "scripts/",
+    "README.md",
+    "LICENSE",
+    "logo.svg"
+  ],
+  "keywords": ["cli", "ai", "terminal", "ollama", "webllm", "cockpit", "ctc", "assistant"],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}

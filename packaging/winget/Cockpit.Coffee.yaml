@@ -1,0 +1,22 @@
+PackageIdentifier: Cockpit.Coffee
+PackageVersion: 1.0.1
+DefaultLocale: en-US
+ManifestType: singleton
+ManifestVersion: 1.9.0
+Name: Coffee by Cockpit
+Publisher: Cockpit
+License: MIT
+ShortDescription: Personal terminal start page with weather, git streak, and Hacker News
+Description: Coffee is a free, zero-dependency CLI by Cockpit that prints live weather, your local git commit streak, and top Hacker News stories in one clean terminal screen.
+Moniker: coffee
+Commands:
+  - coffee
+Homepage: https://cockpitdev.surge.sh/coffee
+Documentation: https://github.com/cockpit-sh/coffee#readme
+ReleaseNotesUrl: https://github.com/cockpit-sh/coffee/releases/tag/v1.0.1
+Installers:
+  - Architecture: x64
+    InstallerType: zip
+    InstallerUrl: https://github.com/cockpit-sh/coffee/releases/download/v1.0.1/coffee-win.zip
+    InstallerSha256: A6E1ABC0EB67EA6DBC30458FAB882A3550C1C3C72197452775A98091D6E01626
+    Scope: user

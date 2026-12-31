@@ -1,0 +1,21 @@
+Package: cockpit-coffee
+Version: 1.0.1
+Architecture: all
+Maintainer: Cockpit <hello@cockpitdev.surge.sh>
+Depends: nodejs (>= 18)
+Filename: pool\main\cockpit-coffee_1.0.1_all.deb
+Size: 9026
+SHA256: 2d5bacda1152caac2b56c99c4a55507e0ec075110cefb8fdd73b117ec4039fab
+Description: Coffee by Cockpit - personal terminal start page (weather, git streak, Hacker News)
+Homepage: https://cockpitdev.surge.sh
+
+Package: cockpit-ctc
+Version: 1.0.0
+Architecture: all
+Maintainer: Cockpit <hello@cockpitdev.surge.sh>
+Depends: nodejs (>= 18)
+Filename: pool\main\cockpit-ctc_1.0.0_all.deb
+Size: 13736
+SHA256: 246e766bf927d7cf4975cdf6aef6ffed96999565c01494a641f3311784c60d0e
+Description: Cockpit Terminal Companion (CTC) - local-first AI helper for the terminal
+Homepage: https://cockpitdev.surge.sh

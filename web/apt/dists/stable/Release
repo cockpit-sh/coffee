@@ -1,0 +1,11 @@
+Origin: Cockpit
+Label: Cockpit
+Suite: stable
+Codename: stable
+Architectures: all
+Components: main
+Description: Cockpit terminal tools (Coffee and CTC)
+Date: Thu, 31 Dec 2026 16:39:36 GMT
+SHA256:
+ 5e5ff27903b78b269a563a0aa3c55c2a33c87fb37824ecf7fb4bdd57d6e660d5 780 main/binary-all/Packages
+ 0908af8ed413ca6a916f6637676e43ced9e3f52697b1c3d3c939a811a61416b8 421 main/binary-all/Packages.gz
